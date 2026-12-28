@@ -3,21 +3,24 @@ name: Build HWFW_GUI Release
 on:
   push:
     branches: [ master ]
-  pull_request:
-    branches: [ master ]
+  workflow_dispatch:
 
 jobs:
   build:
     runs-on: windows-latest
 
     steps:
-    - name: Checkout repository
-      uses: actions/checkout@v3
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-    - name: Setup MSBuild
-      uses: microsoft/setup-msbuild@v1.1
-      with:
-        vs-version: '15.0'
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
 
-    - name: Build Release (x86)
-      run: msbuild HWFW_GUI.sln /p:Configuration=Release /p:Platform=x86 /p:PlatformToolset=v142
+      - name: Build Release (x86)
+        run: msbuild HWFW_GUI.sln /p:Configuration=Release /p:Platform=x86 /p:PlatformToolset=v143
+
+      - name: Upload HWFW_GUI.exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: HWFW_GUI_EN
+          path: Release/HWFW_GUI.exe
