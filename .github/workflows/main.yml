@@ -1,4 +1,4 @@
-ame: Build HWFW_GUI Release
+name: Build HWFW_GUI Release
 
 on:
   push:
